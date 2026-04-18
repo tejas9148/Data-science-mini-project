@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Job Market Skill Demand Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <h1>AI Job Market</h1>
+        <p>Skill Demand Analyzer</p>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="skills">Skills Analysis</button>
+        <button class="nav-btn" data-section="roles">Job Roles</button>
+        <button class="nav-btn" data-section="salary">Salary Insights</button>
+        <button class="nav-btn" data-section="prediction">Prediction Tool</button>
+        <button class="nav-btn" data-section="recommendation">Skill Recommendation</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section id="dashboard" class="content-section active">
+        <h2>Dashboard Overview</h2>
+        <div class="card-grid">
+          <article class="stat-card">
+            <h3>Total Jobs</h3>
+            <p id="totalJobs">-</p>
+          </article>
+          <article class="stat-card">
+            <h3>Average Salary (USD)</h3>
+            <p id="averageSalary">-</p>
+          </article>
+          <article class="stat-card">
+            <h3>Remote Job Percentage</h3>
+            <p id="remotePercent">-</p>
+          </article>
+        </div>
+        <div class="chart-card">
+          <h3>Top Industry Distribution</h3>
+          <canvas id="industryChart"></canvas>
+        </div>
+      </section>
+
+      <section id="skills" class="content-section">
+        <h2>Most Demanded Skills</h2>
+        <div class="chart-card tall">
+          <canvas id="skillsChart"></canvas>
+        </div>
+      </section>
+
+      <section id="roles" class="content-section">
+        <h2>Most Demanded Job Roles</h2>
+        <div class="chart-card tall">
+          <canvas id="rolesChart"></canvas>
+        </div>
+      </section>
+
+      <section id="salary" class="content-section">
+        <h2>Salary Analysis</h2>
+        <div class="chart-stack">
+          <div class="chart-card">
+            <h3>Salary Distribution Histogram</h3>
+            <canvas id="salaryHistogram"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Salary vs Years of Experience</h3>
+            <canvas id="salaryScatter"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Salary Comparison Across Industries</h3>
+            <canvas id="industrySalaryChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="prediction" class="content-section">
+        <h2>Salary Prediction Tool</h2>
+        <form id="predictionForm" class="tool-form">
+          <label>
+            Years of Experience
+            <input type="number" id="yearsExperience" min="0" step="0.5" required>
+          </label>
+
+          <label>
+            Skill Count
+            <input type="number" id="skillCount" min="0" required>
+          </label>
+
+          <label>
+            Remote Ratio (0, 50, or 100)
+            <input type="number" id="remoteRatio" min="0" max="100" step="10" required>
+          </label>
+
+          <label>
+            Company Size
+            <select id="companySize" required>
+              <option value="S">Small (S)</option>
+              <option value="M" selected>Medium (M)</option>
+              <option value="L">Large (L)</option>
+            </select>
+          </label>
+
+          <button type="submit">Predict Salary Category</button>
+        </form>
+
+        <article class="result-card" id="predictionResult">
+          <h3>Prediction Result</h3>
+          <p>Submit the form to see a prediction.</p>
+        </article>
+      </section>
+
+      <section id="recommendation" class="content-section">
+        <h2>Skill Recommendation</h2>
+        <form id="skillRecForm" class="tool-form">
+          <label>
+            Enter your current skills (comma-separated)
+            <input type="text" id="userSkills" placeholder="python, sql, machine learning" required>
+          </label>
+          <button type="submit">Get Recommended Skills</button>
+        </form>
+
+        <article class="result-card" id="recommendationResult">
+          <h3>Recommended Skills</h3>
+          <ul id="recommendationList"></ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
